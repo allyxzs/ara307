@@ -66,7 +66,7 @@ package body Ara307.Web is
      "document.querySelector(""#result"").style.display=""block"";" &
      "document.querySelector(""#op"").textContent=data.operation||""Erro"";" &
      "document.querySelector(""#answer"").textContent=data.result||data.error;" &
-     "document.querySelector(""#steps"").innerHTML=(data.steps||[]).map(s=>`<li>${s}</li>`).join(""");" &
+     "document.querySelector(""#steps"").innerHTML=(data.steps||[]).map(s=>`<li>${s}</li>`).join("""");" &
      "document.querySelector(""#latex"").textContent=data.latex||"""";});" &
      "document.querySelector(""#form"").requestSubmit();</script></body></html>";
 
