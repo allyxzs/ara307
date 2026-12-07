@@ -66,7 +66,7 @@ package body Ara307.Web is
      "document.querySelector(""#result"").style.display=""block"";" &
      "document.querySelector(""#op"").textContent=data.operation||""Erro"";" &
      "document.querySelector(""#answer"").textContent=data.result||data.error;" &
-     "document.querySelector(""#steps"").innerHTML=(data.steps||[]).map(s=>`<li>${s}</li>`).join("");" &
+     "document.querySelector(""#steps"").innerHTML=(data.steps||[]).map(s=>`<li>${s}</li>`).join(""");" &
      "document.querySelector(""#latex"").textContent=data.latex||"""";});" &
      "document.querySelector(""#form"").requestSubmit();</script></body></html>";
 
@@ -75,7 +75,7 @@ package body Ara307.Web is
    begin
       for Ch of S loop
          case Ch is
-            when '"' => Append (Output, "\"""");
+            when '"' => Append (Output, "\""");
             when '\' => Append (Output, "\\");
             when ASCII.LF => Append (Output, "\n");
             when ASCII.CR => Append (Output, "\r");
@@ -101,7 +101,7 @@ package body Ara307.Web is
          end if;
          Append (Output, """");
          Append (Output, Json_Escape (To_String (R.Steps (I))));
-         Append (Output, """);
+         Append (Output, """");
       end loop;
       Append (Output, "]}");
       return To_String (Output);
